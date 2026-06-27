@@ -22,6 +22,23 @@ void ksu_set_manager_appid(uid_t appid)
 
 static char cached_manager_apk_path[DATA_PATH_LEN];
 
+// extendable manager support
+// Match the package name exactly, or a debug/PR suffix such as `.dev`/`.pr123`.
+#define extra_manager_apk(tgt, name) ({			\
+	static_assert(__builtin_constant_p(name));	\
+	static_assert(DATA_PATH_LEN > sizeof(name));	\
+	(!strncmp(tgt, name, sizeof(name) - 1) &&	\
+	 ((tgt)[sizeof(name) - 1] == '\0' ||		\
+	  (tgt)[sizeof(name) - 1] == '.'));		\
+})
+#define is_ksun_apk(tgt) extra_manager_apk(tgt, "com.rifsxd.ksunext")
+#define is_bksu_apk(tgt) extra_manager_apk(tgt, "com.resukisu.resukisu")
+#define is_finasu_apk(tgt) extra_manager_apk(tgt, "me.yuki.fina")
+#define is_sukisu_apk(tgt) extra_manager_apk(tgt, "com.sukisu.nova")
+#define test_extra_pkgs(tgt) \
+	(is_ksun_apk(tgt) || is_bksu_apk(tgt) || \
+	 is_finasu_apk(tgt) || is_sukisu_apk(tgt))
+
 #define SYSTEM_PACKAGES_LIST_PATH "/data/system/packages.list"
 
 struct uid_data {
@@ -36,7 +53,7 @@ static void crown_manager(const char *apk, struct list_head *uid_data)
 	struct uid_data *np;
 
 	list_for_each_entry (np, list, list) {
-		if (strncmp(np->package, KSU_PACKAGE_NAME, KSU_MAX_PACKAGE_NAME) == 0) {
+		if (test_extra_pkgs(np->package) || strncmp(np->package, KSU_PACKAGE_NAME, KSU_MAX_PACKAGE_NAME) == 0) {
 			pr_info("Crowning manager: uid=%d\n", np->uid);
 			ksu_set_manager_appid(np->uid);
 			break;
@@ -77,6 +94,9 @@ static bool maybe_manager_apk_dir(const char *path)
 		pr_err("Failed to get package name from apk dir path: %s\n", path);
 		return false;
 	}
+
+	if (test_extra_pkgs(pkg))
+		return true;
 
 	// pkg is `<real package>`
 	return strncmp(pkg, KSU_PACKAGE_NAME, sizeof(KSU_PACKAGE_NAME)) == 0;
@@ -312,7 +332,7 @@ static void throne_tracker_fn(bool prune_only)
 	uid_t manager_package_uid = KSU_INVALID_APPID;
 	bool need_rescan = false;
 	list_for_each_entry (np, &uid_list, list) {
-		if (strcmp(np->package, KSU_PACKAGE_NAME) == 0) {
+		if (test_extra_pkgs(np->package) || strcmp(np->package, KSU_PACKAGE_NAME) == 0) {
 			manager_package_uid = np->uid;
 			break;
 		}
