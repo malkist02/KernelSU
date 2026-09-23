@@ -136,6 +136,21 @@ struct ksu_manage_mark_cmd {
 	__u32 result; /* Output: for get operation - mark status or reg_count */
 };
 
+struct ksu_get_version_tag_cmd {
+	char tag[32];
+};
+
+#define KSU_FULL_VERSION_STRING 255
+
+struct ksu_get_full_version_cmd {
+	char version_full[KSU_FULL_VERSION_STRING];
+};
+
+/* FinaSU uses a 64-byte command 29 variant */
+struct ksu_get_full_version_cmd_legacy {
+	char version_full[64];
+};
+
 #define KSU_MARK_GET 1
 #define KSU_MARK_MARK 2
 #define KSU_MARK_UNMARK 3
@@ -236,5 +251,11 @@ struct ksu_lookup_symbols_cmd {
 #define KSU_IOCTL_CHECK_FASTBOOTD		_IOC(_IOC_READ, 'K', 23, 0)
 #define KSU_IOCTL_GET_UID_POLICY_SNAPSHOT	_IOWR('K', 24, struct ksu_get_uid_policy_snapshot_cmd)
 #define KSU_IOCTL_GET_UID_POLICY_EVENT_FD	_IOW('K', 25, struct ksu_get_uid_policy_event_fd_cmd)
+
+#define KSU_IOCTL_GET_VERSION_TAG _IOC(_IOC_READ, 'K', 99, 0)
+/* BakaSU/KernelSU-Next downstream ABI */
+#define KSU_IOCTL_GET_FULL_VERSION _IOC(_IOC_READ, 'K', 100, 0)
+/* FinaSU downstream ABI */
+#define KSU_IOCTL_GET_FULL_VERSION_FINASU _IOR('K', 29, struct ksu_get_full_version_cmd_legacy)
 
 #endif
