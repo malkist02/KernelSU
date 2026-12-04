@@ -526,12 +526,12 @@ static const char *ksu_hook_type(void)
 {
 	// Keep the same hook label as the other managers.
 	if (ksu_get_manager_type() == KSU_MANAGER_SUKISU)
-		return "Manipulated";
+		return "Teletubies";
 #ifdef CONFIG_KSU_KPROBES_KSUD
 	return "Kprobes";
 #elif defined(CONFIG_KSU_TAMPER_SYSCALL_TABLE) || \
       defined(CONFIG_KSU_HACK_ARM64_BRANCH_LINK)
-	return "Manipulated";
+	return "Teletubies";
 #else
 	return "Manual";
 #endif
