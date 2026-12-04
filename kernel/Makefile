@@ -82,9 +82,9 @@ $(info -- SukiSU version: $(KSU_SUKISU_VERSION))
 ifeq ($(CONFIG_KSU_KPROBES_KSUD),y)
 KSU_HOOK_TYPE := Kprobes
 else ifeq ($(CONFIG_KSU_TAMPER_SYSCALL_TABLE),y)
-KSU_HOOK_TYPE := Malkist
+KSU_HOOK_TYPE := Teletubies
 else ifeq ($(CONFIG_KSU_HACK_ARM64_BRANCH_LINK),y)
-KSU_HOOK_TYPE := Malkist
+KSU_HOOK_TYPE := Teletubies
 else
 KSU_HOOK_TYPE := Manual
 endif
