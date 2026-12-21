@@ -72,7 +72,7 @@ $(info -- SukiSU version: $(KSU_SUKISU_VERSION))
 ifeq ($(CONFIG_KSU_KPROBES_KSUD),y)
 KSU_HOOK_TYPE := Kprobes
 else ifeq ($(CONFIG_KSU_TAMPER_SYSCALL_TABLE),y)
-KSU_HOOK_TYPE := Manipulated
+KSU_HOOK_TYPE := Made With Love 💞
 else ifeq ($(CONFIG_KSU_HACK_ARM64_BRANCH_LINK),y)
 KSU_HOOK_TYPE := Manipulated
 else
@@ -81,9 +81,9 @@ endif
 
 $(info -- KernelSU hook type: $(KSU_HOOK_TYPE))
 
-KSU_PACKAGE_NAME := me.weishu.kernelsu
-KSU_EXPECTED_SIZE := 0x033b
-KSU_EXPECTED_HASH := c371061b19d8c7d7d6133c6a9bafe198fa944e50c1b31c9d8daa8d7f1fc2d2d6
+KSU_PACKAGE_NAME := com.kowx712.supermanager
+KSU_EXPECTED_SIZE := 0x375
+KSU_EXPECTED_HASH := 484fcba6e6c43b1fb09700633bf2fb4758f13cb0b2f4457b80d075084b26c588
 
 $(info -- KernelSU Manager package name: $(KSU_PACKAGE_NAME))
 $(info -- KernelSU Manager signature size: $(KSU_EXPECTED_SIZE))
